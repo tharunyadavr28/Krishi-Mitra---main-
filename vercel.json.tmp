@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/vercel",
+  "buildCommand": "npm run build",
+  "functions": {
+    "api/**/*.js": {"runtime": "nodejs20"}
+  },
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/",
+      "methods": ["GET", "HEAD"]
+    }
+  ]
+}
+
